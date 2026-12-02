@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SocialGrab — Social Media Inspector &amp; Downloader</title>
+  <meta name="description" content="Inspect, preview, and download media from Facebook, YouTube, Instagram, TikTok, X, and Threads — individually or all at once.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238b5cf6'%3E%3Cpath d='M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SocialGrab</h1>
+        </div>
+      </div>
+      <div class="supports-wrapper" aria-label="Supported platforms">
+        <span class="supports-label">Supports</span>
+        <div class="supports-icons">
+          <span class="badge-icon badge-fb" title="Facebook"><svg viewBox="0 0 24 24" width="15" height="15" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
+          <span class="badge-icon badge-yt" title="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+          <span class="badge-icon badge-ig" title="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="#f43f5e"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>
+          <span class="badge-icon badge-tiktok" title="TikTok"><svg viewBox="0 0 24 24" width="15" height="15" fill="#00f2ea"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.47 6.27 6.27 0 0 0 1.9-4.5V8.87a8.28 8.28 0 0 0 4.84 1.55v-3.5a4.85 4.85 0 0 1-1.01-.23z"/></svg></span>
+          <span class="badge-icon badge-x" title="X"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+          <span class="badge-icon badge-threads" title="Threads"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Run / Input Section -->
+    <section class="input-card" aria-label="Media Inspector Form">
+      <div class="input-wrapper">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <input id="urlInput" class="url-input" type="url" placeholder="Paste link from Facebook, YouTube, Instagram, TikTok, X, or Threads..." autocomplete="off" spellcheck="false" onkeydown="event.key==='Enter'&&handlePrimaryAction()" aria-label="Social media post URL">
+        <div class="input-actions">
+          <button id="clearBtn" class="btn-icon-subtle" title="Clear input" aria-label="Clear input" onclick="clearInput()" style="display:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <button id="pasteBtn" class="btn-icon-subtle" title="Paste from clipboard" aria-label="Paste from clipboard" onclick="pasteClipboard()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Row -->
+      <div class="control-row">
+        <button id="runBtn" class="btn-run" onclick="handlePrimaryAction()" aria-label="Inspect and process link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span id="runBtnText">Run</span>
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingBanner" class="loading-banner" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <span id="loadingText">Analyzing post and generating media previews...</span>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorBanner" class="error-banner" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="errorMessage">Error</span>
+      </div>
+
+      <!-- YouTube Quality & Codec Selection Panel (filled only after an inspection returns real renditions) -->
+      <div id="ytOptionsPanel" class="yt-options-panel" style="display:none;">
+        <div class="yt-panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff0033"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YouTube Stream Options</span>
+          <span id="ytSizeLabel" class="badge-mini" style="margin-left:auto;"></span>
+        </div>
+        <div class="yt-panel-row" id="ytQualityRow">
+          <span class="yt-row-label">Quality:</span>
+          <div class="yt-btn-group" id="qualitySelector"></div>
+        </div>
+        <div class="yt-panel-row" id="ytCodecRow">
+          <span class="yt-row-label">Codec:</span>
+          <div class="yt-btn-group" id="codecSelector"></div>
+        </div>
+        <div id="ytHint" style="display:none;font-size:11px;line-height:1.5;color:#64748b;">
+          H.264 plays everywhere. AV1/VP9 are smaller but need VLC, Chrome, Edge or a newer phone.
+        </div>
+      </div>
+    </section>
+
+    <!-- Post Preview & Selection Section -->
+    <section id="previewSection" class="preview-section" aria-label="Media Previews">
+      <div class="post-card">
+        <!-- Post Header -->
+        <div class="post-header">
+          <div class="post-meta">
+            <div id="platformIcon" class="platform-indicator ig">IG</div>
+            <div class="post-title-wrap">
+              <h2 id="postTitle" class="post-title">Post Title</h2>
+              <div id="postAuthor" class="post-author">@author</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="action-toolbar">
+          <div class="selection-controls">
+            <label class="checkbox-pill">
+              <input id="selectAllCheckbox" type="checkbox" onchange="toggleSelectAll(this.checked)">
+              <span>Select All</span>
+            </label>
+            <span id="selectionCounter" class="selection-badge">0 selected</span>
+          </div>
+          <div class="batch-buttons">
+            <button id="downloadSelectedBtn" class="btn-accent" onclick="downloadSelected()" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              <span>Download Selected</span>
+            </button>
+            <button id="downloadZipBtn" class="btn-secondary" onclick="downloadAllZip()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>Download All (ZIP)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Media Grid -->
+        <div id="previewGrid" class="preview-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Lightbox -->
+  <div id="mediaModal" class="modal-backdrop" onclick="handleBackdropClick(event)" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Preview</h3>
+        <div class="modal-header-right">
+          <span id="modalItemNum" class="modal-item-badge"></span>
+          <button class="modal-close" onclick="closeModal()" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+
+    let currentQuality = '1080';
+    let currentCodec = 'av01';
+    let currentFormatId = null;
+    let codecPickedManually = false;
+    let availableFormats = [];
+    let currentPostData = null;
+    let selectedIndices = new Set();
+    let isInspecting = false;
+
+    const urlInput = $('urlInput');
+    const clearBtn = $('clearBtn');
+
+    function detectPlatform(rawUrl) {
+      if (!rawUrl) return null;
+      const candidate = rawUrl.trim();
+      let host;
+      try {
+        host = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(candidate) ? candidate : 'https://' + candidate).hostname.toLowerCase();
+      } catch (e) {
+        return 'other';
+      }
+      const matches = (...domains) => domains.some(d => host === d || host.endsWith('.' + d));
+      if (matches('youtube.com', 'youtu.be')) return 'youtube';
+      if (matches('instagram.com')) return 'instagram';
+      if (matches('facebook.com', 'fb.watch')) return 'facebook';
+      if (matches('tiktok.com')) return 'tiktok';
+      if (matches('threads.net', 'threads.com')) return 'threads';
+      if (matches('twitter.com', 'x.com')) return 'twitter';
+      return 'other';
+    }
+
+    function resetFormatOptions() {
+      availableFormats = [];
+      currentFormatId = null;
+      $('ytOptionsPanel').style.display = 'none';
+    }
+
+    urlInput.addEventListener('input', () => {
+      const val = urlInput.value.trim();
+      clearBtn.style.display = val ? 'flex' : 'none';
+      hideError();
+      resetFormatOptions();
+    });
+
+    function clearInput() {
+      urlInput.value = '';
+      clearBtn.style.display = 'none';
+      hideError();
+      resetFormatOptions();
+      urlInput.focus();
+    }
+
+    async function pasteClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          urlInput.value = text.trim();
+          clearBtn.style.display = 'flex';
+          hideError();
+          resetFormatOptions();
+          showToast('Pasted link from clipboard');
+        }
+      } catch (e) {
+        showToast('Clipboard access denied or unsupported');
+      }
+    }
+
+    function setQuality(q) {
+      currentQuality = String(q);
+      document.querySelectorAll('#qualitySelector .yt-opt-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.q === currentQuality);
+      });
+      const group = availableFormats.find(g => String(g.height) === currentQuality);
+      if (group) {
+        // Keep an explicit codec choice, otherwise use this height's default (H.264 at 1080p, AV1 above it).
+        const keepChoice = codecPickedManually && group.codecs.some(c => c.id === currentCodec);
+        if (!keepChoice) currentCodec = defaultCodecFor(group);
+        renderCodecButtons(group);
+      }
+      updateYtSummary();
+    }
+
+    function setCodec(c) {
+      codecPickedManually = true;
+      currentCodec = c;
+      document.querySelectorAll('#codecSelector .yt-opt-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.codec === c);
+      });
+      updateYtSummary();
+    }
+
+    function defaultCodecFor(group) {
+      const ids = new Set(group.codecs.map(c => c.id));
+      const order = group.height <= 1080 ? ['h264', 'av1', 'vp9'] : ['av1', 'vp9', 'h264'];
+      return order.find(id => ids.has(id)) || group.codecs[0]?.id || 'h264';
+    }
+
+    function renderCodecButtons(group) {
+      const box = $('codecSelector');
+      box.innerHTML = group.codecs.map(codec => {
+        const id = escapeHtml(codec.id);
+        return `<button class="yt-opt-btn ${codec.id === currentCodec ? 'active' : ''}" data-codec="${id}" onclick="setCodec('${id}')">${escapeHtml(codec.label)}</button>`;
+      }).join('');
+      $('ytCodecRow').style.display = group.codecs.length > 1 ? 'flex' : 'none';
+    }
+
+    function updateYtSummary() {
+      const group = availableFormats.find(g => String(g.height) === currentQuality);
+      const codec = group?.codecs.find(c => c.id === currentCodec) || group?.codecs[0];
+      currentFormatId = codec?.format_id || null;
+      $('ytSizeLabel').textContent = codec?.size_formatted ? `≈ ${codec.size_formatted}` : '';
+      const isUniversal = codec?.id === 'h264';
+      $('ytHint').style.display = !isUniversal ? 'block' : 'none';
+      updateYouTubeCards();
+    }
+
+    /** Keep each YouTube card's quality/size in sync with the picker. */
+    function updateYouTubeCards() {
+      if (currentPostData?.platform !== 'youtube' || !availableFormats.length) return;
+      const group = availableFormats.find(g => String(g.height) === currentQuality) || availableFormats[0];
+      const codec = group?.codecs.find(c => c.id === currentCodec) || group?.codecs[0];
+      (currentPostData.items || []).forEach((_, i) => {
+        const res = $('res-pill-' + i);
+        if (res && group) res.textContent = group.label;
+        const size = $('size-pill-' + i);
+        if (!size) return;
+        if (codec?.size_formatted) {
+          size.textContent = '≈ ' + codec.size_formatted;
+          size.style.display = '';
+        } else {
+          size.textContent = '';
+          size.style.display = 'none';
+        }
+      });
+    }
+
+    /** Only use thumbnail dimensions when the item has no real resolution (never for YouTube picks). */
+    function fillPillFromImage(img, idx) {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      if (currentPostData?.platform === 'youtube') return;
+      const item = currentPostData?.items?.[idx];
+      const pill = $('res-pill-' + idx);
+      if (!item || !pill) return;
+      if (item.resolution && item.resolution !== 'Photo' && item.resolution !== 'Video') return;
+      const dims = img.naturalWidth + 'x' + img.naturalHeight;
+      pill.textContent = dims;
+      item.resolution = dims;
+    }
+
+    function renderYouTubeOptions(data) {
+      const panel = $('ytOptionsPanel');
+      availableFormats = Array.isArray(data.formats) ? data.formats : [];
+      currentFormatId = null;
+      codecPickedManually = false;
+
+      if (!availableFormats.length) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      const preset = data.defaults || {};
+      const group = availableFormats.find(g => g.height === preset.height) || availableFormats[0];
+      currentQuality = String(group.height);
+      currentCodec = group.codecs.some(c => c.id === preset.codec) ? preset.codec : defaultCodecFor(group);
+
+      $('qualitySelector').innerHTML = availableFormats.map(g => {
+        const h = escapeHtml(g.height);
+        return `<button class="yt-opt-btn ${String(g.height) === currentQuality ? 'active' : ''}" data-q="${h}" onclick="setQuality('${h}')">${escapeHtml(g.label)}</button>`;
+      }).join('');
+      $('ytQualityRow').style.display = availableFormats.length > 1 ? 'flex' : 'none';
+
+      renderCodecButtons(group);
+      updateYtSummary();
+      panel.style.display = 'flex';
+    }
+
+    function showError(msg) {
+      $('errorMessage').textContent = msg;
+      $('errorBanner').style.display = 'flex';
+    }
+
+    function hideError() {
+      $('errorBanner').style.display = 'none';
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span></span>`;
+      toast.querySelector('span').textContent = msg;
+      $('toastContainer').appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function fallbackMedia(el) {
+      el.onerror = null;
+      if (el.dataset.fallback && el.src !== el.dataset.fallback) {
+        el.src = el.dataset.fallback;
+      }
+    }
+
+    /* PRIMARY ACTION (RUN / DOWNLOAD) */
+    async function handlePrimaryAction() {
+      if (isInspecting) return;
+      const url = urlInput.value.trim();
+      if (!url) {
+        showError('Please paste a link first (Facebook, YouTube, Instagram, TikTok, X, or Threads)');
+        urlInput.focus();
+        return;
+      }
+
+      isInspecting = true;
+      hideError();
+      const platform = detectPlatform(url);
+      const runBtn = $('runBtn');
+      const loadingBanner = $('loadingBanner');
+      const previewSection = $('previewSection');
+
+      runBtn.disabled = true;
+      runBtn.innerHTML = `<div class="spinner" style="width:18px;height:18px;border-width:2.5px;"></div><span>Processing...</span>`;
+      loadingBanner.style.display = 'flex';
+      previewSection.style.display = 'none';
+      $('ytOptionsPanel').style.display = 'none';
+
+      if (platform === 'youtube') {
+        $('loadingText').textContent = 'Inspecting YouTube stream formats...';
+      } else {
+        $('loadingText').textContent = 'Analyzing post & fetching best quality...';
+      }
+
+      try {
+        const res = await fetch('/api/media/inspect', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || 'Failed to inspect link. Check if the post is accessible.');
+        }
+
+        const data = await res.json();
+        data.url = data.url || url;
+        data.platform = data.platform || platform;
+        data.count = data.count || (data.items ? data.items.length : 1);
+        currentPostData = data;
+
+        if (data.platform === 'youtube') {
+          renderYouTubeOptions(data);
+        } else {
+          resetFormatOptions();
+        }
+
+        renderPost(data);
+        showToast(`Found ${data.count} media item${data.count > 1 ? 's' : ''}`);
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        isInspecting = false;
+        runBtn.disabled = false;
+        runBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Run</span>`;
+        loadingBanner.style.display = 'none';
+      }
+    }
+
+    function renderPost(data) {
+      const platformMap = {
+        youtube: {
+          cls: 'yt',
+          svg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
+        },
+        instagram: {
+          cls: 'ig',
+          svg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'
+        },
+        facebook: {
+          cls: 'fb',
+          svg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+        },
+        tiktok: {
+          cls: 'tiktok',
+          svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#00f2ea"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.47 6.27 6.27 0 0 0 1.9-4.5V8.87a8.28 8.28 0 0 0 4.84 1.55v-3.5a4.85 4.85 0 0 1-1.01-.23z"/></svg>'
+        },
+        threads: {
+          cls: 'threads',
+          svg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>'
+        },
+        twitter: {
+          cls: 'x',
+          svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+        },
+        other: {
+          cls: 'ig',
+          svg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>'
+        }
+      };
+
+      const pInfo = platformMap[data.platform] || platformMap.other;
+      const icon = $('platformIcon');
+      icon.className = 'platform-indicator ' + pInfo.cls;
+      icon.innerHTML = pInfo.svg;
+
+      let badges = '';
+      if (data.has_vp9) badges += ' <span class="badge-mini" style="background:rgba(217,70,239,0.18);color:#f0abfc;border:1px solid rgba(217,70,239,0.4);">VP9</span>';
+      if (data.is_image_only) badges += ' <span class="badge-mini" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">Images</span>';
+
+      const rawTitle = data.title || 'Media Item';
+      $('postTitle').textContent = rawTitle.length > 100 ? (rawTitle.slice(0, 97).trimEnd() + '...') : rawTitle;
+
+      const countText = data.count > 1 ? ` • ${data.count} items` : ` • 1 item`;
+      const authorText = (data.uploader ? '@' + data.uploader : '') + countText;
+      $('postAuthor').innerHTML = `<span>${escapeHtml(authorText)}</span>${badges}`;
+
+      // Select all by default
+      selectedIndices = new Set(data.items.map((_, i) => i));
+      const selectAll = $('selectAllCheckbox');
+      selectAll.checked = true;
+      selectAll.indeterminate = false;
+      updateSelectionUI();
+
+      const grid = $('previewGrid');
+      const isYt = data.platform === 'youtube';
+      const ytGroup = isYt
+        ? (availableFormats.find(g => String(g.height) === currentQuality) || availableFormats[0] || null)
+        : null;
+      const ytCodec = ytGroup
+        ? (ytGroup.codecs.find(c => c.id === currentCodec) || ytGroup.codecs[0] || null)
+        : null;
+      grid.innerHTML = data.items.map((item, i) => {
+        const isVideo = item.type === 'video';
+        const thumbUrl = item.preview_url || item.thumbnail || data.thumbnail || '';
+        const proxyPreview = thumbUrl ? '/api/proxy?url=' + encodeURIComponent(thumbUrl) : '';
+        const safeIdx = i;
+        const itemNum = item.index || (i + 1);
+        // YouTube items have no fixed quality: show the rendition currently selected for download.
+        const resLabel = isYt && ytGroup ? ytGroup.label : (item.resolution || (isVideo ? 'Video' : 'Photo'));
+        const sizeLabel = isYt
+          ? (ytCodec?.size_formatted ? '≈ ' + ytCodec.size_formatted : '')
+          : (item.filesize_formatted || '');
+
+        return `
+          <div class="media-card selected" id="item-card-${safeIdx}" onclick="handleCardClick(event, ${safeIdx})">
+            <!-- Selection Checkbox -->
+            <label class="card-check-overlay" onclick="event.stopPropagation()" title="Select this item">
+              <input type="checkbox" id="check-${safeIdx}" checked onchange="toggleItem(${safeIdx}, this.checked)">
+            </label>
+
+            <!-- Preview Image / Video -->
+            <div class="card-thumb-container" onclick="openLightbox(${safeIdx})">
+              <img class="card-thumb" src="${escapeHtml(proxyPreview || thumbUrl)}" data-fallback="${escapeHtml(thumbUrl)}" alt="Preview thumbnail" loading="lazy" onload="fillPillFromImage(this, ${safeIdx})" onerror="fallbackMedia(this)">
+              ${isVideo ? `
+                <div class="video-play-badge">
+                  <div class="play-icon-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              ` : ''}
+              <span class="type-pill ${isVideo ? 'video' : 'photo'}">${isVideo ? 'video' : 'photo'}</span>
+            </div>
+
+            <!-- Details & Download -->
+            <div class="card-content">
+              <div class="card-details">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="resolution-pill" id="res-pill-${safeIdx}">${escapeHtml(resLabel)}</span>
+                  <span class="size-pill" id="size-pill-${safeIdx}"${sizeLabel ? '' : ' style="display:none;"'}>${escapeHtml(sizeLabel)}</span>
+                </div>
+                <span class="card-counter">${itemNum}/${data.count}</span>
+              </div>
+              <button class="btn-item-download" id="dl-btn-${safeIdx}" onclick="downloadSingle(event, ${safeIdx})" aria-label="Download item ${itemNum}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $('previewSection').style.display = 'flex';
+      $('previewSection').scrollIntoView({ block: 'start' });
+    }
+
+    function handleCardClick(event, index) {
+      if (event.target.closest('.card-thumb-container') || event.target.closest('.btn-item-download') || event.target.closest('.card-check-overlay')) {
+        return;
+      }
+      const isSelected = selectedIndices.has(index);
+      toggleItem(index, !isSelected);
+    }
+
+    function toggleItem(index, checked) {
+      const card = $(`item-card-${index}`);
+      const chk = $(`check-${index}`);
+      if (checked) {
+        selectedIndices.add(index);
+        if (card) card.classList.add('selected');
+      } else {
+        selectedIndices.delete(index);
+        if (card) card.classList.remove('selected');
+      }
+      if (chk) chk.checked = checked;
+      const total = currentPostData?.items?.length || 0;
+      const selectAll = $('selectAllCheckbox');
+      selectAll.checked = total > 0 && selectedIndices.size === total;
+      selectAll.indeterminate = selectedIndices.size > 0 && selectedIndices.size < total;
+      updateSelectionUI();
+    }
+
+    function toggleSelectAll(checked) {
+      if (!currentPostData) return;
+      selectedIndices.clear();
+      currentPostData.items.forEach((_, i) => {
+        if (checked) selectedIndices.add(i);
+        const card = $(`item-card-${i}`);
+        const chk = $(`check-${i}`);
+        if (card) card.classList.toggle('selected', checked);
+        if (chk) chk.checked = checked;
+      });
+      $('selectAllCheckbox').indeterminate = false;
+      updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+      const count = selectedIndices.size;
+      const total = currentPostData?.items?.length || 0;
+      $('selectionCounter').textContent = `${count} of ${total} selected`;
+      $('downloadSelectedBtn').disabled = count === 0;
+      $('downloadSelectedBtn').querySelector('span').textContent = count > 0 ? `Download Selected (${count})` : 'Download Selected';
+    }
+
+    function filenameFromDisposition(header, fallback) {
+      if (!header) return fallback;
+      const utf8Match = header.match(/filename\*=UTF-8''([^;\n]+)/i);
+      if (utf8Match) {
+        try { return decodeURIComponent(utf8Match[1].trim()); } catch {}
+      }
+      const basicMatch = header.match(/filename="?([^";\n]+)"?/i);
+      return basicMatch ? basicMatch[1].trim() : fallback;
+    }
+
+    async function saveBlobResponse(res, fallbackName) {
+      const resolvedName = filenameFromDisposition(res.headers.get('Content-Disposition'), fallbackName);
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      triggerBrowserDownload(blobUrl, resolvedName);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    }
+
+    /* DOWNLOAD INDIVIDUAL ITEM */
+    async function downloadSingle(event, index) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      if (!currentPostData || !currentPostData.items[index]) return;
+      const item = currentPostData.items[index];
+      const isVideo = item.type === 'video';
+      const itemNum = item.index || (index + 1);
+      const ext = item.ext || (isVideo ? 'mp4' : 'png');
+      const filename = item.filename || `${currentPostData.platform || 'media'}_${currentPostData.id || 'item'}_item${itemNum}.${ext}`;
+
+      if (item.direct_url && !isVideo) {
+        showToast('Downloading photo...');
+        const url = `/api/download-direct?url=${encodeURIComponent(item.direct_url)}&filename=${encodeURIComponent(filename)}`;
+        triggerBrowserDownload(url, filename);
+        showToast('Download started!');
+        return;
+      }
+
+      const btn = $(`dl-btn-${index}`);
+      if (btn?.disabled) return;
+      const origHtml = btn ? btn.innerHTML : null;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<div class="spinner" style="width:15px;height:15px;border-width:2px;"></div><span>Downloading...</span>`;
+      }
+      showToast(`Downloading ${isVideo ? 'video' : 'photo'}...`);
+
+      try {
+        const res = await fetch('/api/media/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: currentPostData.url,
+            codec_pref: currentCodec,
+            media_type: isVideo ? 'video' : 'images',
+            max_height: parseInt(currentQuality, 10) || 1080,
+            item: currentPostData.is_carousel ? itemNum : undefined,
+            format_id: currentPostData.platform === 'youtube' ? currentFormatId || undefined : undefined
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'Download failed');
+        }
+
+        await saveBlobResponse(res, filename);
+        showToast('Download complete!');
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        if (btn && origHtml !== null) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    /* DOWNLOAD SELECTED ITEMS */
+    async function downloadSelected() {
+      if (!currentPostData || selectedIndices.size === 0) return;
+      const indices = Array.from(selectedIndices);
+
+      if (indices.length > 1) {
+        const btn = $('downloadSelectedBtn');
+        btn.disabled = true;
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = `<div class="spinner" style="width:16px;height:16px;border-width:2.5px;"></div><span>Packaging ${indices.length} items...</span>`;
+        showToast(`Preparing ZIP bundle for ${indices.length} items...`);
+
+        try {
+          const itemNumbers = indices.map(i => currentPostData.items[i]?.index || (i + 1));
+          const res = await fetch('/api/download-zip', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              url: currentPostData.url,
+              items: itemNumbers,
+              codec_pref: currentCodec,
+              max_height: parseInt(currentQuality, 10) || 1080,
+              format_id: currentPostData.platform === 'youtube' && itemNumbers.length === 1 ? currentFormatId || undefined : undefined
+            })
+          });
+
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.detail || 'Failed to download selected items');
+          }
+
+          await saveBlobResponse(res, `SocialGrab_${currentPostData.id || 'bundle'}_selected.zip`);
+          showToast('Selected items downloaded as ZIP!');
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          updateSelectionUI();
+        }
+      } else {
+        await downloadSingle(null, indices[0]);
+      }
+    }
+
+    /* TRIGGER BROWSER DOWNLOAD */
+    function triggerBrowserDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || '';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 100);
+    }
+
+    /* DOWNLOAD ALL AS ZIP */
+    async function downloadAllZip() {
+      if (!currentPostData) return;
+      const btn = $('downloadZipBtn');
+      btn.disabled = true;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = `<div class="spinner" style="width:16px;height:16px;border-width:2.5px;"></div><span>Packaging ZIP...</span>`;
+      showToast('Packaging all items into ZIP...');
+
+      try {
+        const res = await fetch('/api/download-zip', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: currentPostData.url,
+            codec_pref: currentCodec,
+            max_height: parseInt(currentQuality, 10) || 1080,
+            format_id: currentPostData.platform === 'youtube' ? currentFormatId || undefined : undefined
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'Failed to package ZIP bundle');
+        }
+
+        await saveBlobResponse(res, `SocialGrab_${currentPostData.id || 'bundle'}.zip`);
+        showToast('ZIP downloaded!');
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    /* LIGHTBOX MODAL */
+    function openLightbox(index) {
+      if (!currentPostData) return;
+      const item = currentPostData.items[index];
+      const isVideo = item.type === 'video';
+      const isYouTube = currentPostData.platform === 'youtube' && isVideo;
+      const thumb = item.preview_url || item.thumbnail || currentPostData.thumbnail || '';
+
+      const ytGroup = isYouTube
+        ? (availableFormats.find(g => String(g.height) === currentQuality) || availableFormats[0] || null)
+        : null;
+      const ytCodec = ytGroup
+        ? (ytGroup.codecs.find(c => c.id === currentCodec) || ytGroup.codecs[0] || null)
+        : null;
+      // YouTube has no muxed progressive stream and its HLS plays in Safari only, so the
+      // backend cuts a short merged H.264/AAC clip that every browser can play.
+      const previewUrl = isYouTube
+        ? `/api/preview?url=${encodeURIComponent(currentPostData.url)}&max_height=${Math.min(Number(ytGroup?.height) || 720, 1080)}&seconds=12`
+        : item.direct_url || thumb;
+      const proxyUrl = !isYouTube && previewUrl ? ('/api/proxy?url=' + encodeURIComponent(previewUrl)) : '';
+
+      const label = isYouTube
+        ? [ytGroup?.label, ytCodec?.label].filter(Boolean).join(' · ')
+        : item.resolution;
+      $('modalTitle').textContent = `${(item.type || 'Media').toUpperCase()}${label ? ': ' + label : ''}`;
+      $('modalItemNum').textContent = `Item ${index + 1} of ${currentPostData.items.length}`;
+      const body = $('modalBody');
+      body.innerHTML = '';
+
+      if (isVideo) {
+        const video = document.createElement('video');
+        video.src = isYouTube ? previewUrl : (proxyUrl || previewUrl);
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.style.cssText = 'max-width:100%;max-height:70vh;border-radius:var(--r-sm);';
+        if (thumb) video.poster = `/api/proxy?url=${encodeURIComponent(thumb)}`;
+        if (!isYouTube && previewUrl) {
+          video.dataset.fallback = previewUrl;
+          video.onerror = () => fallbackMedia(video);
+        }
+        body.appendChild(video);
+
+        if (isYouTube) {
+          const note = document.createElement('div');
+          note.style.cssText = 'font-size:12px;color:#94a3b8;text-align:center;';
+          note.textContent = '12-second preview clip (up to 1080p). The download keeps the quality you picked.';
+          body.appendChild(note);
+        }
+      } else {
+        const img = document.createElement('img');
+        img.src = proxyUrl || previewUrl;
+        img.alt = 'Full preview';
+        img.style.cssText = 'max-width:100%;max-height:74vh;object-fit:contain;';
+        if (previewUrl) {
+          img.dataset.fallback = previewUrl;
+          img.onerror = () => fallbackMedia(img);
+        }
+        body.appendChild(img);
+      }
+
+      $('mediaModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = $('mediaModal');
+      const body = $('modalBody');
+      const video = body.querySelector('video');
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      modal.style.display = 'none';
+      body.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === $('mediaModal')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && $('mediaModal').style.display === 'flex') closeModal();
+    });
+  </script>
+</body>
+</html>

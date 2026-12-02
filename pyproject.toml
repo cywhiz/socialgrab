@@ -1,0 +1,13 @@
+[project]
+name = "socialgrab"
+version = "0.1.0"
+description = "Fast, local social media downloader powered by FastAPI and yt-dlp"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "curl-cffi>=0.16.3",
+    "fastapi>=0.146.0",
+    "imageio-ffmpeg>=0.5.1",
+    "uvicorn>=0.54.0",
+    "yt-dlp>=2026.8.19",
+]

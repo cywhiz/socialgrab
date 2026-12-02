@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "SocialGrab",
+    "slug": "socialgrab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#090913"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.socialgrab.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#090913",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_MEDIA_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow SocialGrab to save downloaded photos to your gallery.",
+          "savePhotosPermission": "Allow SocialGrab to save downloaded photos to your gallery.",
+          "isAccessMediaLocationEnabled": true,
+          "granularPermissions": [
+            "photo",
+            "video"
+          ]
+        }
+      ],
+      "expo-sharing",
+      "expo-video"
+    ]
+  }
+}

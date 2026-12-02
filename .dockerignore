@@ -1,0 +1,10 @@
+.venv/
+.git/
+.freebuff/
+__pycache__/
+**/__pycache__/
+*.pyc
+downloads/
+mobile/
+.pytest_cache/
+cookies.txt

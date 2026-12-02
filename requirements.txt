@@ -1,0 +1,5 @@
+curl-cffi
+fastapi
+imageio-ffmpeg
+uvicorn
+yt-dlp
